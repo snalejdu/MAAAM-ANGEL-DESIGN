@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — HIGHDRATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F7F7F7;
+      --light-gray: #F0F0F0;
+      --border: #E0E0E0;
+      --mid-gray: #888;
+      --dark-gray: #555;
+      --black: #1A1A1A;
+      --gold: #C8952A;
+      --gold-light: #D4A850;
+      --green: #2a7a3b;
+      --red: #c0392b;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--off-white);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ── ANNOUNCE ── */
+    .announce {
+      background: var(--black); color: var(--white);
+      text-align: center; padding: 9px;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .announce span { color: var(--gold-light); font-weight: 600; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+    }
+    .nav-logo {
+      font-weight: 600; font-size: 17px; letter-spacing: 0.35em;
+      color: var(--black); text-decoration: none; text-transform: uppercase;
+      border: 2px solid var(--black); padding: 6px 16px; transition: all 0.2s;
+    }
+    .nav-logo:hover { background: var(--black); color: var(--white); }
+    .nav-secure {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--mid-gray); font-weight: 500;
+    }
+    .nav-secure svg { color: var(--green); }
+
+    /* ── STEPS BAR ── */
+    .steps-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex; align-items: center;
+    }
+    .step {
+      display: flex; align-items: center; gap: 10px;
+      padding: 18px 0; margin-right: 40px;
+      position: relative; cursor: default;
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; color: var(--mid-gray);
+      transition: all 0.3s; flex-shrink: 0;
+    }
+    .step-label {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 500; color: var(--mid-gray); transition: color 0.3s;
+    }
+    .step.active .step-num {
+      background: var(--black); border-color: var(--black); color: var(--white);
+    }
+    .step.active .step-label { color: var(--black); }
+    .step.done .step-num {
+      background: var(--green); border-color: var(--green); color: var(--white);
+    }
+    .step.done .step-num::before { content: '✓'; font-size: 12px; }
+    .step.done .step-num span { display: none; }
+    .step.done .step-label { color: var(--dark-gray); }
+    .step-connector {
+      flex: 1; height: 1px; background: var(--border); max-width: 60px; margin-right: 40px;
+    }
+
+    /* ── LAYOUT ── */
+    .checkout-layout {
+      max-width: 1100px; margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid; grid-template-columns: 1fr 380px;
+      gap: 28px; align-items: start;
+    }
+
+    /* ── STEP PANELS ── */
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: panelIn 0.4s ease; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .card-head {
+      padding: 20px 28px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-head-title {
+      font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase;
+      font-weight: 600; color: var(--black);
+    }
+    .card-head-edit {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 600; color: var(--gold); cursor: pointer; border: none;
+      background: none; font-family: 'Barlow', sans-serif; transition: color 0.2s;
+    }
+    .card-head-edit:hover { color: var(--black); }
+    .card-body { padding: 28px; }
+
+    /* ── FORM FIELDS ── */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field label {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 600; color: var(--black);
+    }
+    .field input, .field select, .field textarea {
+      border: 1px solid var(--border); background: var(--off-white);
+      padding: 12px 14px; font-size: 13px; font-family: 'Barlow', sans-serif;
+      color: var(--black); outline: none; transition: border-color 0.2s, background 0.2s;
+      letter-spacing: 0.02em; appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--black); background: var(--white);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #bbb; }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%231A1A1A' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      background-color: var(--off-white); padding-right: 36px; cursor: pointer;
+    }
+    .field.has-error input, .field.has-error select { border-color: var(--red); }
+    .field-error { font-size: 11px; color: var(--red); letter-spacing: 0.04em; margin-top: 3px; }
+
+    /* ── DELIVERY OPTIONS ── */
+    .delivery-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .delivery-opt {
+      border: 1px solid var(--border); padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .delivery-opt:hover { border-color: var(--black); }
+    .delivery-opt.selected { border-color: var(--black); background: var(--off-white); }
+    .delivery-opt input[type="radio"] { accent-color: var(--black); margin-right: 14px; cursor: pointer; }
+    .delivery-opt-left { display: flex; align-items: center; gap: 0; }
+    .delivery-opt-name {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black);
+    }
+    .delivery-opt-desc { font-size: 11px; color: var(--mid-gray); margin-top: 2px; letter-spacing: 0.03em; }
+    .delivery-opt-price {
+      font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; color: var(--black);
+    }
+    .delivery-opt-price.free { color: var(--green); font-size: 13px; font-family: 'Barlow', sans-serif; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ── PAYMENT METHODS ── */
+    .payment-methods { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .payment-method {
+      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s;
+      overflow: hidden;
+    }
+    .payment-method:hover { border-color: var(--black); }
+    .payment-method.selected { border-color: var(--black); }
+    .pm-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 18px;
+    }
+    .pm-header input[type="radio"] { accent-color: var(--black); cursor: pointer; }
+    .pm-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); flex: 1;
+    }
+    .pm-icons { display: flex; gap: 6px; }
+    .pm-icon {
+      border: 1px solid var(--border); padding: 2px 8px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--mid-gray);
+      background: var(--off-white);
+    }
+    .pm-body {
+      max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s;
+      border-top: 0px solid var(--border); padding: 0 18px;
+    }
+    .pm-body.open { max-height: 400px; border-top: 1px solid var(--border); padding: 20px 18px; }
+
+    /* card number input styling */
+    .card-number-wrap { position: relative; }
+    .card-number-wrap input { padding-right: 48px; letter-spacing: 0.1em; }
+    .card-type-badge {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--mid-gray); text-transform: uppercase;
+    }
+
+    /* gcash / cod message */
+    .pm-info {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 14px 16px; background: var(--off-white);
+      border: 1px dashed var(--border); margin-bottom: 4px;
+    }
+    .pm-info svg { color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .pm-info p { font-size: 12px; color: var(--dark-gray); line-height: 1.7; letter-spacing: 0.02em; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--black); color: var(--white);
+      border: none; padding: 15px 40px; width: 100%;
+      font-family: 'Barlow', sans-serif; font-size: 11px;
+      letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600;
+      cursor: pointer; transition: background 0.25s; position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+      transition: left 0.5s;
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-secondary {
+      background: transparent; color: var(--dark-gray);
+      border: 1px solid var(--border); padding: 13px 40px; width: 100%;
+      font-family: 'Barlow', sans-serif; font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; margin-top: 10px;
+    }
+    .btn-secondary:hover { border-color: var(--black); color: var(--black); }
+    .btn-row { display: flex; flex-direction: column; gap: 0; }
+
+    /* ── ORDER SUMMARY (sticky right) ── */
+    .order-summary {
+      background: var(--white); border: 1px solid var(--border);
+      position: sticky; top: 24px;
+    }
+    .os-head {
+      padding: 18px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .os-title {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; color: var(--black);
+    }
+    .os-toggle {
+      font-size: 11px; color: var(--gold); cursor: pointer; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; border: none; background: none;
+      font-family: 'Barlow', sans-serif;
+    }
+    .os-items { padding: 0 24px; border-bottom: 1px solid var(--border); }
+    .os-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--light-gray);
+    }
+    .os-item:last-child { border-bottom: none; }
+    .os-item-img {
+      width: 56px; height: 56px; background: #fafafa;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px; flex-shrink: 0; position: relative;
+    }
+    .os-item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .os-item-badge {
+      position: absolute; top: -6px; right: -6px;
+      width: 18px; height: 18px; background: var(--black); color: var(--white);
+      border-radius: 50%; font-size: 9px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .os-item-name { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; color: var(--black); line-height: 1.4; }
+    .os-item-vol { font-size: 10.5px; color: var(--mid-gray); margin-top: 2px; }
+    .os-item-price { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--black); white-space: nowrap; }
+
+    .os-coupon { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    .coupon-row { display: flex; gap: 0; }
+    .coupon-input {
+      flex: 1; border: 1px solid var(--border); border-right: none;
+      padding: 10px 12px; font-size: 12px; font-family: 'Barlow', sans-serif;
+      color: var(--black); outline: none; background: var(--off-white);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+    .coupon-input:focus { border-color: var(--black); }
+    .coupon-input::placeholder { text-transform: none; letter-spacing: 0.02em; }
+    .coupon-btn {
+      border: 1px solid var(--black); background: var(--black); color: var(--white);
+      padding: 10px 18px; font-family: 'Barlow', sans-serif; font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+      cursor: pointer; transition: background 0.2s; white-space: nowrap;
+    }
+    .coupon-btn:hover { background: var(--gold); border-color: var(--gold); }
+    .coupon-feedback { font-size: 11px; margin-top: 6px; letter-spacing: 0.04em; }
+    .coupon-feedback.ok { color: var(--green); }
+    .coupon-feedback.err { color: var(--red); }
+
+    .os-totals { padding: 16px 24px; }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 10px; font-size: 13px; color: var(--dark-gray);
+    }
+    .total-row.discount { color: var(--green); }
+    .total-row.grand {
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 14px; font-weight: 600; color: var(--black); margin-bottom: 0;
+    }
+    .total-row.grand span:last-child {
+      font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+    }
+    .total-label { letter-spacing: 0.04em; }
+
+    /* ── CONFIRMATION PANEL ── */
+    .confirm-panel {
+      background: var(--white); border: 1px solid var(--border);
+      padding: 56px 48px; text-align: center;
+    }
+    .confirm-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: #e8f5ec; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .confirm-icon svg { color: var(--green); }
+    .confirm-eyebrow {
+      font-size: 10px; letter-spacing: 0.38em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 10px;
+    }
+    .confirm-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--black);
+      line-height: 1.1; margin-bottom: 14px;
+    }
+    .confirm-title em { font-style: italic; color: var(--gold); }
+    .confirm-sub {
+      font-size: 13px; color: var(--mid-gray); line-height: 1.8;
+      max-width: 420px; margin: 0 auto 32px; letter-spacing: 0.02em;
+    }
+    .order-ref {
+      display: inline-block;
+      background: var(--off-white); border: 1px solid var(--border);
+      padding: 10px 28px; font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 600; color: var(--black);
+      margin-bottom: 40px;
+    }
+    .confirm-details {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 36px; text-align: left;
+    }
+    .cd-item {
+      background: var(--white); padding: 20px 22px;
+    }
+    .cd-label {
+      font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--mid-gray); font-weight: 600; margin-bottom: 6px;
+    }
+    .cd-val {
+      font-size: 13px; color: var(--black); font-weight: 500; line-height: 1.5;
+    }
+    .confirm-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .confirm-btn-primary {
+      background: var(--black); color: var(--white); border: none;
+      padding: 13px 36px; font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .confirm-btn-primary:hover { background: var(--gold); }
+    .confirm-btn-secondary {
+      background: transparent; color: var(--black);
+      border: 1px solid var(--border); padding: 13px 36px;
+      font-family: 'Barlow', sans-serif; font-size: 11px;
+      letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .confirm-btn-secondary:hover { border-color: var(--black); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+      .order-summary { position: static; }
+      nav { padding: 0 20px; }
+      .steps-bar { padding: 0 20px; overflow-x: auto; }
+      .confirm-details { grid-template-columns: 1fr; }
+      .confirm-panel { padding: 40px 24px; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .form-row.thirds { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">Free delivery on orders over <span>₱5,000</span></div>
+
+<!-- NAV -->
+<nav>
+  <a href="highdrate.html" class="nav-logo">HIGHDRATE</a>
+  <div class="nav-secure">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    Secure Checkout
+  </div>
+</nav>
+
+<!-- STEPS BAR -->
+<div class="steps-bar">
+  <div class="step active" id="step-tab-1">
+    <div class="step-num"><span>1</span></div>
+    <div class="step-label">Delivery</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step" id="step-tab-2">
+    <div class="step-num"><span>2</span></div>
+    <div class="step-label">Payment</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step" id="step-tab-3">
+    <div class="step-num"><span>3</span></div>
+    <div class="step-label">Confirm</div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="checkout-layout">
+
+  <!-- LEFT: STEP PANELS -->
+  <div>
+
+    <!-- ── STEP 1: DELIVERY ── -->
+    <div class="step-panel active" id="panel-1">
+
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Contact Information</span></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="field" id="f-fname">
+              <label>First Name *</label>
+              <input type="text" id="i-fname" placeholder="Juan">
+            </div>
+            <div class="field" id="f-lname">
+              <label>Last Name *</label>
+              <input type="text" id="i-lname" placeholder="Dela Cruz">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="f-email">
+              <label>Email Address *</label>
+              <input type="email" id="i-email" placeholder="you@example.com">
+            </div>
+            <div class="field" id="f-phone">
+              <label>Mobile Number *</label>
+              <input type="tel" id="i-phone" placeholder="+63 9XX XXX XXXX">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Delivery Address</span></div>
+        <div class="card-body">
+          <div class="form-row full">
+            <div class="field" id="f-street">
+              <label>Street Address / Unit No. *</label>
+              <input type="text" id="i-street" placeholder="123 Rizal St., Unit 4B">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="f-barangay">
+              <label>Barangay *</label>
+              <input type="text" id="i-barangay" placeholder="Barangay San Antonio">
+            </div>
+            <div class="field" id="f-city">
+              <label>City / Municipality *</label>
+              <input type="text" id="i-city" placeholder="Makati City">
+            </div>
+          </div>
+          <div class="form-row thirds">
+            <div class="field" id="f-province">
+              <label>Province *</label>
+              <select id="i-province">
+                <option value="">Select Province</option>
+                <option>Metro Manila</option>
+                <option>Cebu</option>
+                <option>Davao del Sur</option>
+                <option>Laguna</option>
+                <option>Cavite</option>
+                <option>Batangas</option>
+                <option>Pampanga</option>
+                <option>Bulacan</option>
+                <option>Rizal</option>
+                <option>Iloilo</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Region</label>
+              <select>
+                <option>NCR</option>
+                <option>Region III</option>
+                <option>Region IV-A</option>
+                <option>Region VII</option>
+                <option>Region XI</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field" id="f-zip">
+              <label>ZIP Code *</label>
+              <input type="text" id="i-zip" placeholder="1200" maxlength="4">
+            </div>
+          </div>
+          <div class="form-row full" style="margin-bottom:0">
+            <div class="field">
+              <label>Delivery Notes (Optional)</label>
+              <textarea placeholder="Leave by the gate, call on arrival, etc." rows="2" style="resize:vertical;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Delivery Method</span></div>
+        <div class="card-body">
+          <div class="delivery-options" id="deliveryOptions">
+            <label class="delivery-opt selected" onclick="selectDelivery(this, 0)">
+              <div class="delivery-opt-left">
+                <input type="radio" name="delivery" value="standard" checked>
+                <div>
+                  <div class="delivery-opt-name">Standard Delivery</div>
+                  <div class="delivery-opt-desc">3–5 business days · Metro Manila & nearby provinces</div>
+                </div>
+              </div>
+              <div class="delivery-opt-price free">FREE</div>
+            </label>
+            <label class="delivery-opt" onclick="selectDelivery(this, 150)">
+              <div class="delivery-opt-left">
+                <input type="radio" name="delivery" value="express">
+                <div>
+                  <div class="delivery-opt-name">Express Delivery</div>
+                  <div class="delivery-opt-desc">1–2 business days · Metro Manila only</div>
+                </div>
+              </div>
+              <div class="delivery-opt-price">₱150</div>
+            </label>
+            <label class="delivery-opt" onclick="selectDelivery(this, 250)">
+              <div class="delivery-opt-left">
+                <input type="radio" name="delivery" value="provincial">
+                <div>
+                  <div class="delivery-opt-name">Provincial Delivery</div>
+                  <div class="delivery-opt-desc">5–7 business days · Nationwide</div>
+                </div>
+              </div>
+              <div class="delivery-opt-price">₱250</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="goToStep2()">Continue to Payment</button>
+        <a href="shop.html" class="btn-secondary" style="text-align:center;text-decoration:none;display:block;padding:13px 40px;font-family:'Barlow',sans-serif;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;color:var(--dark-gray);border:1px solid var(--border);transition:all 0.2s;">
+          ← Back to Shop
+        </a>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: PAYMENT ── -->
+    <div class="step-panel" id="panel-2">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-title">Delivery Summary</span>
+          <button class="card-head-edit" onclick="goBack(1)">Edit</button>
+        </div>
+        <div class="card-body" id="deliverySummary" style="font-size:13px;line-height:1.8;color:var(--dark-gray);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Payment Method</span></div>
+        <div class="card-body">
+          <div class="payment-methods">
+
+            <!-- Credit / Debit Card -->
+            <div class="payment-method selected" id="pm-card" onclick="selectPayment('card')">
+              <div class="pm-header">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="pm-label">Credit / Debit Card</span>
+                <div class="pm-icons">
+                  <span class="pm-icon">VISA</span>
+                  <span class="pm-icon">MC</span>
+                  <span class="pm-icon">AMEX</span>
+                </div>
+              </div>
+              <div class="pm-body open" id="pmb-card">
+                <div class="form-row full" style="margin-bottom:14px">
+                  <div class="field">
+                    <label>Name on Card</label>
+                    <input type="text" placeholder="Juan Dela Cruz" id="cn-name">
+                  </div>
+                </div>
+                <div class="form-row full" style="margin-bottom:14px">
+                  <div class="field">
+                    <label>Card Number</label>
+                    <div class="card-number-wrap">
+                      <input type="text" placeholder="•••• •••• •••• ••••" maxlength="19" id="cn-num" oninput="formatCard(this)">
+                      <span class="card-type-badge" id="cardTypeBadge"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom:0">
+                  <div class="field">
+                    <label>Expiry Date</label>
+                    <input type="text" placeholder="MM / YY" maxlength="7" id="cn-exp" oninput="formatExp(this)">
+                  </div>
+                  <div class="field">
+                    <label>CVV</label>
+                    <input type="password" placeholder="•••" maxlength="4" id="cn-cvv">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GCash -->
+            <div class="payment-method" id="pm-gcash" onclick="selectPayment('gcash')">
+              <div class="pm-header">
+                <input type="radio" name="payment" value="gcash">
+                <span class="pm-label">GCash</span>
+                <div class="pm-icons"><span class="pm-icon" style="color:var(--gold);border-color:var(--gold);">G</span></div>
+              </div>
+              <div class="pm-body" id="pmb-gcash">
+                <div class="pm-info">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <p>After placing your order, you'll receive a GCash payment request to <strong>09XX-XXX-XXXX</strong>. Your order will be confirmed once payment is received.</p>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>GCash Mobile Number</label>
+                  <input type="tel" id="gcash-num" placeholder="+63 9XX XXX XXXX">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank Transfer -->
+            <div class="payment-method" id="pm-bank" onclick="selectPayment('bank')">
+              <div class="pm-header">
+                <input type="radio" name="payment" value="bank">
+                <span class="pm-label">Bank Transfer</span>
+                <div class="pm-icons">
+                  <span class="pm-icon">BDO</span>
+                  <span class="pm-icon">BPI</span>
+                </div>
+              </div>
+              <div class="pm-body" id="pmb-bank">
+                <div class="pm-info">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <p>Bank details will be provided after order placement. Please transfer within <strong>24 hours</strong> to reserve your items. Send proof of payment to our email.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash on Delivery -->
+            <div class="payment-method" id="pm-cod" onclick="selectPayment('cod')">
+              <div class="pm-header">
+                <input type="radio" name="payment" value="cod">
+                <span class="pm-label">Cash on Delivery</span>
+                <div class="pm-icons"><span class="pm-icon">COD</span></div>
+              </div>
+              <div class="pm-body" id="pmb-cod">
+                <div class="pm-info">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <p>Pay in cash upon delivery. Available for Metro Manila and selected provinces only. Please prepare <strong>exact change</strong> when possible.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="goToStep3()">Review & Place Order</button>
+        <button class="btn-secondary" onclick="goBack(1)">← Back to Delivery</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: CONFIRMATION ── -->
+    <div class="step-panel" id="panel-3">
+      <div class="confirm-panel">
+        <div class="confirm-icon">
+          <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <div class="confirm-eyebrow">Order Placed Successfully</div>
+        <h2 class="confirm-title">Thank You for<br>Your <em>Order</em></h2>
+        <p class="confirm-sub">We've received your order and will send a confirmation to your email shortly. Cheers to great taste!</p>
+        <div class="order-ref" id="orderRef">Order #HD-000000</div>
+
+        <div class="confirm-details">
+          <div class="cd-item">
+            <div class="cd-label">Deliver To</div>
+            <div class="cd-val" id="cd-address">—</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-label">Payment</div>
+            <div class="cd-val" id="cd-payment">—</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-label">Estimated Arrival</div>
+            <div class="cd-val" id="cd-arrival">—</div>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <a href="shop.html" class="confirm-btn-primary">Continue Shopping</a>
+          <a href="highdrate.html" class="confirm-btn-secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div>
+    <div class="order-summary">
+      <div class="os-head">
+        <span class="os-title">Order Summary</span>
+        <button class="os-toggle" onclick="toggleSummary()">Hide</button>
+      </div>
+      <div id="osSummaryBody">
+        <div class="os-items" id="osItems">
+          <!-- populated by JS -->
+        </div>
+        <div class="os-coupon">
+          <div class="coupon-row">
+            <input class="coupon-input" id="couponInput" type="text" placeholder="Discount code">
+            <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="coupon-feedback" id="couponFeedback"></div>
+        </div>
+        <div class="os-totals">
+          <div class="total-row">
+            <span class="total-label">Subtotal</span>
+            <span id="t-subtotal">₱0</span>
+          </div>
+          <div class="total-row" id="t-discount-row" style="display:none;">
+            <span class="total-label">Discount (HIGHDRATE10)</span>
+            <span id="t-discount">−₱0</span>
+          </div>
+          <div class="total-row">
+            <span class="total-label">Delivery</span>
+            <span id="t-delivery">FREE</span>
+          </div>
+          <div class="total-row grand">
+            <span class="total-label">Total</span>
+            <span id="t-grand">₱0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ─── DEMO CART ─── */
+let cart = [
+  { id:1, name:"Glenfiddich 15 YO", vol:"700ML", price:4300, qty:1, img:"https://www.thewhiskyexchange.com/media/productimages/32/lrg_glf-15.jpg" },
+  { id:5, name:"Don Papa Rhum",     vol:"700ML", price:2300, qty:2, img:"https://www.thewhiskyexchange.com/media/productimages/3/lrg_dpap-7.jpg" },
+];
+
+let deliveryCost = 0;
+let discountAmt  = 0;
+let selectedPaymentMethod = 'card';
+let summaryVisible = true;
+
+/* ─── INIT ─── */
+renderSummary();
+
+function renderSummary() {
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const grand    = subtotal - discountAmt + deliveryCost;
+
+  document.getElementById('osItems').innerHTML = cart.map(item => `
+    <div class="os-item">
+      <div class="os-item-img">
+        <img src="${item.img}" alt="${item.name}" onerror="this.style.opacity='0.2'">
+        <span class="os-item-badge">${item.qty}</span>
+      </div>
+      <div style="flex:1">
+        <div class="os-item-name">${item.name}</div>
+        <div class="os-item-vol">${item.vol}</div>
+      </div>
+      <div class="os-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('t-subtotal').textContent = `₱${subtotal.toLocaleString()}`;
+  document.getElementById('t-delivery').textContent  = deliveryCost === 0 ? 'FREE' : `₱${deliveryCost.toLocaleString()}`;
+  document.getElementById('t-grand').textContent     = `₱${grand.toLocaleString()}`;
+
+  if (discountAmt > 0) {
+    document.getElementById('t-discount-row').style.display = 'flex';
+    document.getElementById('t-discount').textContent = `−₱${discountAmt.toLocaleString()}`;
+  }
+}
+
+function toggleSummary() {
+  summaryVisible = !summaryVisible;
+  document.getElementById('osSummaryBody').style.display = summaryVisible ? '' : 'none';
+  document.querySelector('.os-toggle').textContent = summaryVisible ? 'Hide' : 'Show';
+}
+
+/* ─── DELIVERY ─── */
+function selectDelivery(el, cost) {
+  document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  deliveryCost = cost;
+  renderSummary();
+}
+
+/* ─── PAYMENT ─── */
+function selectPayment(type) {
+  selectedPaymentMethod = type;
+  ['card','gcash','bank','cod'].forEach(t => {
+    document.getElementById('pm-'+t).classList.remove('selected');
+    document.getElementById('pmb-'+t).classList.remove('open');
+    document.querySelector(`input[value="${t}"]`).checked = false;
+  });
+  document.getElementById('pm-'+type).classList.add('selected');
+  document.getElementById('pmb-'+type).classList.add('open');
+  document.querySelector(`input[value="${type}"]`).checked = true;
+}
+
+/* ─── COUPON ─── */
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const fb   = document.getElementById('couponFeedback');
+  const sub  = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  if (code === 'HIGHDRATE10') {
+    discountAmt = Math.round(sub * 0.10);
+    fb.textContent = '✓ 10% discount applied!'; fb.className = 'coupon-feedback ok';
+    renderSummary();
+  } else if (code === '') {
+    fb.textContent = 'Please enter a code.'; fb.className = 'coupon-feedback err';
+  } else {
+    fb.textContent = 'Invalid or expired code.'; fb.className = 'coupon-feedback err';
+  }
+}
+
+/* ─── CARD FORMATTING ─── */
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+  const badge = document.getElementById('cardTypeBadge');
+  if (v[0]==='4') badge.textContent='VISA';
+  else if (v[0]==='5') badge.textContent='MC';
+  else if (v.startsWith('34')||v.startsWith('37')) badge.textContent='AMEX';
+  else badge.textContent='';
+}
+function formatExp(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 3) el.value = v.substring(0,2)+' / '+v.substring(2);
+  else el.value = v;
+}
+
+/* ─── VALIDATION ─── */
+function validateStep1() {
+  const fields = [
+    ['f-fname','i-fname'], ['f-lname','i-lname'],
+    ['f-email','i-email'], ['f-phone','i-phone'],
+    ['f-street','i-street'], ['f-barangay','i-barangay'],
+    ['f-city','i-city'], ['f-province','i-province'],
+    ['f-zip','i-zip']
+  ];
+  let ok = true;
+  fields.forEach(([fid, iid]) => {
+    const f = document.getElementById(fid);
+    const i = document.getElementById(iid);
+    if (f && i && !i.value.trim()) {
+      f.classList.add('has-error');
+      if (!f.querySelector('.field-error')) {
+        const e = document.createElement('span'); e.className = 'field-error'; e.textContent = 'Required';
+        f.appendChild(e);
+      }
+      ok = false;
+    } else if (f) {
+      f.classList.remove('has-error');
+      const e = f.querySelector('.field-error'); if (e) e.remove();
+    }
+  });
+  return ok;
+}
+
+/* ─── NAVIGATION ─── */
+function goToStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+
+  document.querySelectorAll('.step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if (i+1 < n) s.classList.add('done');
+    if (i+1 === n) s.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBack(n) { goToStep(n); }
+
+function goToStep2() {
+  if (!validateStep1()) {
+    document.querySelector('.field.has-error')?.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  // populate delivery summary
+  const name     = `${document.getElementById('i-fname').value} ${document.getElementById('i-lname').value}`;
+  const phone    = document.getElementById('i-phone').value;
+  const street   = document.getElementById('i-street').value;
+  const bgy      = document.getElementById('i-barangay').value;
+  const city     = document.getElementById('i-city').value;
+  const province = document.getElementById('i-province').value;
+  const zip      = document.getElementById('i-zip').value;
+  document.getElementById('deliverySummary').innerHTML =
+    `<strong>${name}</strong> · ${phone}<br>${street}, ${bgy}, ${city}, ${province} ${zip}`;
+  goToStep(2);
+}
+
+function goToStep3() {
+  goToStep(3);
+
+  // fill confirm details
+  const fname  = document.getElementById('i-fname').value;
+  const city   = document.getElementById('i-city').value;
+  const prov   = document.getElementById('i-province').value;
+  document.getElementById('cd-address').textContent = `${fname}, ${city}, ${prov}`;
+
+  const pm = {card:'Credit Card', gcash:'GCash', bank:'Bank Transfer', cod:'Cash on Delivery'};
+  document.getElementById('cd-payment').textContent = pm[selectedPaymentMethod] || '—';
+
+  const sel = document.querySelector('input[name="delivery"]:checked')?.value;
+  const arr = { standard:'3–5 Business Days', express:'1–2 Business Days', provincial:'5–7 Business Days' };
+  document.getElementById('cd-arrival').textContent = arr[sel] || '3–5 Business Days';
+
+  const ref = 'HD-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('orderRef').textContent = `Order #${ref}`;
+}
+</script>
+</body>
+</html>

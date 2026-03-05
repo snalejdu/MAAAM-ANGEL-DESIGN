@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — HIGHDRATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F7F7F7;
+      --light-gray: #F0F0F0;
+      --border: #E0E0E0;
+      --mid-gray: #888;
+      --dark-gray: #555;
+      --black: #1A1A1A;
+      --gold: #C8952A;
+      --gold-light: #D4A850;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ───────── ANNOUNCEMENT ───────── */
+    .announce {
+      background: var(--black); color: var(--white);
+      text-align: center; padding: 9px 20px;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .announce span { color: var(--gold-light); font-weight: 600; }
+
+    /* ───────── NAV ───────── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+    }
+    .nav-left { display: flex; align-items: center; gap: 40px; }
+    .nav-logo {
+      font-weight: 600; font-size: 17px; letter-spacing: 0.35em;
+      color: var(--black); text-decoration: none; text-transform: uppercase;
+      border: 2px solid var(--black); padding: 6px 16px;
+      transition: all 0.2s;
+    }
+    .nav-logo:hover { background: var(--black); color: var(--white); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--dark-gray); text-decoration: none; font-weight: 500;
+      transition: color 0.2s; position: relative; padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--black); transition: width 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.active { color: var(--black); }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-search {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); padding: 7px 14px;
+      background: var(--off-white); transition: border-color 0.2s;
+    }
+    .nav-search:focus-within { border-color: var(--black); }
+    .nav-search input {
+      font-size: 12px; font-family: 'Barlow', sans-serif;
+      border: none; background: transparent; outline: none;
+      width: 160px; color: var(--black); letter-spacing: 0.03em;
+    }
+    .nav-search input::placeholder { color: #bbb; }
+    .nav-search svg { color: var(--mid-gray); flex-shrink: 0; }
+    .cart-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--black); display: flex; align-items: center; gap: 8px;
+      font-family: 'Barlow', sans-serif; font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+      padding: 8px 16px; border: 1px solid var(--black); transition: all 0.2s;
+      position: relative;
+    }
+    .cart-btn:hover { background: var(--black); color: var(--white); }
+    .cart-btn:hover svg { color: var(--white); }
+    .cart-count {
+      background: var(--gold); color: var(--white);
+      width: 18px; height: 18px; border-radius: 50%;
+      font-size: 10px; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; transition: transform 0.2s;
+    }
+    .cart-count.bump { transform: scale(1.4); }
+
+    /* ───────── SHOP HEADER ───────── */
+    .shop-header {
+      padding: 52px 48px 0;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    .shop-header-left { }
+    .shop-header-eyebrow {
+      font-size: 10px; letter-spacing: 0.38em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 8px;
+    }
+    .shop-header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px; font-weight: 300;
+      color: var(--black); line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .shop-header-title em { font-style: italic; color: var(--gold); }
+    .shop-count {
+      font-size: 12px; color: var(--mid-gray); letter-spacing: 0.06em; margin-top: 6px;
+    }
+    .sort-select {
+      font-family: 'Barlow', sans-serif; font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+      border: 1px solid var(--border); padding: 10px 14px;
+      background: var(--white); color: var(--black); cursor: pointer; outline: none;
+      appearance: none; padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%231A1A1A' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      transition: border-color 0.2s;
+    }
+    .sort-select:focus { border-color: var(--black); }
+
+    /* ───────── LAYOUT: SIDEBAR + GRID ───────── */
+    .shop-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 0;
+      min-height: 70vh;
+    }
+
+    /* ───────── SIDEBAR FILTERS ───────── */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 32px 28px;
+      position: sticky; top: 64px; align-self: start;
+      max-height: calc(100vh - 64px); overflow-y: auto;
+    }
+    .sidebar::-webkit-scrollbar { width: 0; }
+
+    .filter-section { margin-bottom: 32px; }
+    .filter-heading {
+      font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+      font-weight: 600; color: var(--black); margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .filter-option input[type="checkbox"] {
+      width: 13px; height: 13px; accent-color: var(--black); cursor: pointer;
+    }
+    .filter-label {
+      font-size: 12.5px; color: var(--dark-gray); letter-spacing: 0.03em;
+      transition: color 0.15s; user-select: none;
+    }
+    .filter-option:hover .filter-label { color: var(--black); }
+    .filter-option input:checked ~ .filter-label { color: var(--black); font-weight: 500; }
+
+    .price-range { margin-top: 4px; }
+    .price-range input[type="range"] {
+      width: 100%; accent-color: var(--black); cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .price-range-labels {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--mid-gray); letter-spacing: 0.04em;
+    }
+    #priceVal {
+      font-size: 12px; color: var(--black); font-weight: 500;
+      margin-bottom: 8px; letter-spacing: 0.04em;
+    }
+
+    .clear-filters {
+      width: 100%; border: 1px solid var(--border);
+      background: var(--white); color: var(--dark-gray);
+      font-family: 'Barlow', sans-serif; font-size: 10px;
+      letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      padding: 10px; cursor: pointer; transition: all 0.2s; margin-top: 8px;
+    }
+    .clear-filters:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ───────── PRODUCT GRID ───────── */
+    .grid-area { padding: 32px 40px 72px; }
+
+    /* Active filter pills */
+    .active-filters {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; min-height: 28px;
+    }
+    .filter-pill {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+      border: 1px solid var(--border); padding: 4px 10px;
+      color: var(--black); cursor: pointer; transition: all 0.2s;
+    }
+    .filter-pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+    .filter-pill span { font-size: 13px; line-height: 1; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .product-card {
+      background: var(--white);
+      display: flex; flex-direction: column;
+      cursor: pointer; transition: background 0.25s;
+      position: relative;
+    }
+    .product-card:hover { background: var(--off-white); }
+
+    .product-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 700; padding: 3px 8px;
+    }
+    .badge-new { background: var(--black); color: var(--white); }
+    .badge-hot { background: var(--gold); color: var(--white); }
+    .badge-sale { background: #c0392b; color: var(--white); }
+
+    .card-image {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: #fafafa;
+      overflow: hidden;
+    }
+    .card-image img {
+      max-height: 170px; object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.09));
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .card-image img { transform: scale(1.05) translateY(-4px); }
+
+    .card-body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-category {
+      font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 5px;
+    }
+    .card-name {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--black);
+      line-height: 1.5; margin-bottom: 6px; flex: 1;
+    }
+    .card-vol {
+      font-size: 11px; color: var(--mid-gray); margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: auto;
+    }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400; color: var(--black);
+      letter-spacing: 0.03em;
+    }
+    .card-add {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--black); width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; font-size: 18px;
+      font-weight: 300;
+    }
+    .card-add:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 80px 40px; text-align: center; background: var(--white);
+    }
+    .empty-state p {
+      font-size: 14px; color: var(--mid-gray); letter-spacing: 0.06em;
+    }
+
+    /* ───────── CART DRAWER ───────── */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 400;
+      background: rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; z-index: 500;
+      width: 400px; height: 100vh;
+      background: var(--white);
+      border-left: 2px solid var(--black);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-title {
+      font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase;
+      font-weight: 600; color: var(--black);
+    }
+    .drawer-count {
+      font-size: 11px; color: var(--mid-gray); letter-spacing: 0.06em; margin-top: 2px;
+    }
+    .drawer-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--black); font-size: 22px; line-height: 1;
+      transition: opacity 0.2s; padding: 4px;
+    }
+    .drawer-close:hover { opacity: 0.5; }
+
+    .drawer-items {
+      flex: 1; overflow-y: auto; padding: 20px 28px;
+    }
+    .drawer-items::-webkit-scrollbar { width: 4px; }
+    .drawer-items::-webkit-scrollbar-thumb { background: var(--border); }
+
+    .drawer-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; text-align: center; gap: 12px;
+    }
+    .drawer-empty svg { color: var(--border); }
+    .drawer-empty p {
+      font-size: 12px; color: var(--mid-gray);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .cart-item {
+      display: flex; gap: 14px; padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      animation: itemIn 0.3s ease;
+    }
+    @keyframes itemIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .ci-img {
+      width: 72px; height: 72px; flex-shrink: 0;
+      background: #fafafa; display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+    }
+    .ci-img img { width: 100%; height: 100%; object-fit: contain; }
+    .ci-info { flex: 1; }
+    .ci-name {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--black); margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .ci-price { font-size: 13px; color: var(--gold); font-weight: 500; margin-bottom: 10px; }
+    .ci-qty {
+      display: flex; align-items: center; gap: 0;
+    }
+    .ci-qty-btn {
+      width: 26px; height: 26px; border: 1px solid var(--border);
+      background: var(--white); font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--black); font-weight: 300; transition: all 0.15s;
+    }
+    .ci-qty-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+    .ci-qty-num {
+      width: 32px; height: 26px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 500; color: var(--black);
+    }
+    .ci-remove {
+      background: none; border: none; cursor: pointer;
+      color: var(--mid-gray); font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+      padding: 0; transition: color 0.15s; margin-top: 8px; display: block;
+    }
+    .ci-remove:hover { color: #c0392b; }
+
+    .drawer-foot {
+      padding: 20px 28px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .subtotal-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .subtotal-label {
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--mid-gray); font-weight: 600;
+    }
+    .subtotal-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400; color: var(--black);
+    }
+    .free-delivery-note {
+      font-size: 11px; color: var(--gold); margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    .checkout-btn {
+      width: 100%; background: var(--black); color: var(--white);
+      border: none; padding: 15px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+      font-weight: 600; cursor: pointer; transition: background 0.25s;
+      margin-bottom: 10px;
+    }
+    .checkout-btn:hover { background: var(--gold); }
+    .continue-btn {
+      width: 100%; background: transparent; color: var(--dark-gray);
+      border: 1px solid var(--border); padding: 12px;
+      font-family: 'Barlow', sans-serif; font-size: 10px;
+      letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .continue-btn:hover { border-color: var(--black); color: var(--black); }
+
+    /* ───────── TOAST ───────── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--black); color: var(--white);
+      padding: 12px 28px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 500; z-index: 600; opacity: 0;
+      transition: all 0.3s; white-space: nowrap; border-bottom: 2px solid var(--gold);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ───────── PAGINATION ───────── */
+    .pagination {
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px; margin-top: 48px;
+    }
+    .page-btn {
+      width: 36px; height: 36px; border: 1px solid var(--border);
+      background: var(--white); font-family: 'Barlow', sans-serif;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      color: var(--dark-gray); transition: all 0.2s; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .page-btn:hover, .page-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 0 24px; }
+      .shop-header { padding: 40px 24px 20px; }
+      .grid-area { padding: 28px 24px 60px; }
+    }
+    @media (max-width: 768px) {
+      .shop-body { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); padding: 20px 24px; }
+      .nav-search { display: none; }
+      .cart-drawer { width: 100vw; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">Free delivery on orders over <span>₱5,000</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="highdrate.html" class="nav-logo">HIGHDRATE</a>
+    <ul class="nav-links">
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="highdrate.html#about">About</a></li>
+      <li><a href="highdrate.html#footer">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" placeholder="Search spirits..." id="searchInput" oninput="filterProducts()">
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SHOP HEADER -->
+<div class="shop-header">
+  <div class="shop-header-left">
+    <div class="shop-header-eyebrow">All Products</div>
+    <h1 class="shop-header-title">The <em>Collection</em></h1>
+    <p class="shop-count" id="productCount">Showing 12 products</p>
+  </div>
+  <select class="sort-select" onchange="sortProducts(this.value)">
+    <option value="default">Sort: Featured</option>
+    <option value="price-asc">Price: Low to High</option>
+    <option value="price-desc">Price: High to Low</option>
+    <option value="name-asc">Name: A–Z</option>
+  </select>
+</div>
+
+<!-- BODY -->
+<div class="shop-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="filter-section">
+      <div class="filter-heading">Category</div>
+      <div class="filter-options">
+        <label class="filter-option">
+          <input type="checkbox" value="Whisky" onchange="filterProducts()">
+          <span class="filter-label">Whisky</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Rum" onchange="filterProducts()">
+          <span class="filter-label">Rum</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Gin" onchange="filterProducts()">
+          <span class="filter-label">Gin</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Bourbon" onchange="filterProducts()">
+          <span class="filter-label">Bourbon</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Brandy" onchange="filterProducts()">
+          <span class="filter-label">Brandy</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">Origin</div>
+      <div class="filter-options">
+        <label class="filter-option">
+          <input type="checkbox" value="Scotland" onchange="filterProducts()">
+          <span class="filter-label">Scotland</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="USA" onchange="filterProducts()">
+          <span class="filter-label">USA</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Philippines" onchange="filterProducts()">
+          <span class="filter-label">Philippines</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="Japan" onchange="filterProducts()">
+          <span class="filter-label">Japan</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">Max Price</div>
+      <div class="price-range">
+        <div id="priceVal">Up to ₱10,000</div>
+        <input type="range" min="500" max="10000" step="250" value="10000" id="priceSlider" oninput="updatePrice(this.value)">
+        <div class="price-range-labels"><span>₱500</span><span>₱10,000</span></div>
+      </div>
+    </div>
+
+    <button class="clear-filters" onclick="clearFilters()">Clear All Filters</button>
+  </aside>
+
+  <!-- GRID -->
+  <div class="grid-area">
+    <div class="active-filters" id="activePills"></div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">›</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title">Your Cart</div>
+      <div class="drawer-count" id="drawerCount">0 items</div>
+    </div>
+    <button class="drawer-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="drawer-empty">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <div class="subtotal-row">
+      <span class="subtotal-label">Subtotal</span>
+      <span class="subtotal-val" id="subtotalVal">₱0</span>
+    </div>
+    <div class="free-delivery-note" id="freeDelivNote"></div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+    <button class="continue-btn" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── PRODUCT DATA ─── */
+const ALL_PRODUCTS = [
+  { id:1,  name:"Glenfiddich 15 YO Single Malt", category:"Whisky", origin:"Scotland", vol:"700ML", price:4300, badge:"hot",  img:"https://www.thewhiskyexchange.com/media/productimages/32/lrg_glf-15.jpg" },
+  { id:2,  name:"Jack Daniels Old No.7", category:"Bourbon", origin:"USA",      vol:"1000ML",price:2200, badge:"",    img:"https://www.thewhiskyexchange.com/media/productimages/14/lrg_jac-jd-1l.jpg" },
+  { id:3,  name:"Jack Daniel Gentleman Jack", category:"Bourbon", origin:"USA",  vol:"700ML", price:2300, badge:"new", img:"https://www.thewhiskyexchange.com/media/productimages/5/lrg_jac-gjck.jpg" },
+  { id:4,  name:"Jack Daniels Old No.7", category:"Bourbon", origin:"USA",       vol:"700ML", price:1500, badge:"",    img:"https://www.thewhiskyexchange.com/media/productimages/14/lrg_jac-jd.jpg" },
+  { id:5,  name:"Don Papa Rhum", category:"Rum",    origin:"Philippines", vol:"700ML", price:2300, badge:"hot", img:"https://www.thewhiskyexchange.com/media/productimages/3/lrg_dpap-7.jpg" },
+  { id:6,  name:"The Dalmore 12 Year Old", category:"Whisky", origin:"Scotland",  vol:"700ML", price:5850, badge:"",    img:"https://www.thewhiskyexchange.com/media/productimages/4/lrg_dal-12.jpg" },
+  { id:7,  name:"Glen Moray Classic Sherry Finish", category:"Whisky", origin:"Scotland", vol:"700ML", price:2250, badge:"new", img:"https://www.thewhiskyexchange.com/media/productimages/3/lrg_glm-cls.jpg" },
+  { id:8,  name:"Johnnie Walker Blue Label", category:"Whisky", origin:"Scotland", vol:"750ML", price:8500, badge:"hot", img:"https://www.thewhiskyexchange.com/media/productimages/33/lrg_joh-blbl.jpg" },
+  { id:9,  name:"Mars Iwai Whisky", category:"Whisky", origin:"Japan",            vol:"750ML", price:1950, badge:"new", img:"https://www.thewhiskyexchange.com/media/productimages/11/lrg_mar-iw.jpg" },
+  { id:10, name:"Glenfiddich 12 YO Single Malt", category:"Whisky", origin:"Scotland", vol:"700ML", price:3200, badge:"",  img:"https://www.thewhiskyexchange.com/media/productimages/32/lrg_glf-12.jpg" },
+  { id:11, name:"Johnnie Walker Black Label", category:"Whisky", origin:"Scotland", vol:"700ML", price:2100, badge:"",   img:"https://www.thewhiskyexchange.com/media/productimages/7/lrg_joh-bl.jpg" },
+  { id:12, name:"Don Papa Baroko", category:"Rum", origin:"Philippines",           vol:"700ML", price:1800, badge:"sale",img:"https://www.thewhiskyexchange.com/media/productimages/6/lrg_dpap-bar.jpg" },
+];
+
+/* ─── STATE ─── */
+let cart = [];
+let maxPrice = 10000;
+let sortMode = 'default';
+
+/* ─── RENDER ─── */
+function getFiltered() {
+  const checkedCats = [...document.querySelectorAll('.filter-option input[value]:checked')]
+    .filter(el => ['Whisky','Rum','Gin','Bourbon','Brandy'].includes(el.value))
+    .map(el => el.value);
+  const checkedOrigins = [...document.querySelectorAll('.filter-option input[value]:checked')]
+    .filter(el => ['Scotland','USA','Philippines','Japan'].includes(el.value))
+    .map(el => el.value);
+  const search = document.getElementById('searchInput').value.toLowerCase();
+
+  let list = ALL_PRODUCTS.filter(p => {
+    if (checkedCats.length && !checkedCats.includes(p.category)) return false;
+    if (checkedOrigins.length && !checkedOrigins.includes(p.origin)) return false;
+    if (p.price > maxPrice) return false;
+    if (search && !p.name.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  if (sortMode === 'price-asc')  list.sort((a,b) => a.price - b.price);
+  if (sortMode === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (sortMode === 'name-asc')   list.sort((a,b) => a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderGrid() {
+  const list = getFiltered();
+  const grid = document.getElementById('productGrid');
+  document.getElementById('productCount').textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state"><p>No products match your filters.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge}</span>` : ''}
+      <div class="card-image">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0.2'">
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.category} · ${p.origin}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-vol">${p.vol}</div>
+        <div class="card-footer">
+          <div class="card-price">₱${p.price.toLocaleString()}</div>
+          <button class="card-add" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPills() {
+  const checkedAll = [...document.querySelectorAll('.filter-option input[value]:checked')];
+  const container = document.getElementById('activePills');
+  container.innerHTML = checkedAll.map(el => `
+    <div class="filter-pill" onclick="removePill('${el.value}')">
+      ${el.value} <span>×</span>
+    </div>
+  `).join('');
+  if (maxPrice < 10000) {
+    container.innerHTML += `<div class="filter-pill" onclick="resetPrice()">Under ₱${maxPrice.toLocaleString()} <span>×</span></div>`;
+  }
+}
+
+/* ─── FILTER ACTIONS ─── */
+function filterProducts() { renderGrid(); renderPills(); }
+
+function sortProducts(val) { sortMode = val; renderGrid(); }
+
+function updatePrice(val) {
+  maxPrice = parseInt(val);
+  document.getElementById('priceVal').textContent = `Up to ₱${parseInt(val).toLocaleString()}`;
+  filterProducts();
+}
+
+function resetPrice() {
+  maxPrice = 10000;
+  document.getElementById('priceSlider').value = 10000;
+  document.getElementById('priceVal').textContent = 'Up to ₱10,000';
+  filterProducts();
+}
+
+function removePill(val) {
+  const el = document.querySelector(`.filter-option input[value="${val}"]`);
+  if (el) { el.checked = false; filterProducts(); }
+}
+
+function clearFilters() {
+  document.querySelectorAll('.filter-option input[value]').forEach(el => el.checked = false);
+  resetPrice();
+  document.getElementById('searchInput').value = '';
+  filterProducts();
+}
+
+/* ─── CART ─── */
+function addToCart(id) {
+  const product = ALL_PRODUCTS.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty: 1 });
+  updateCartUI();
+  showToast(`${product.name} added to cart`);
+  // badge bump
+  const badge = document.getElementById('cartCount');
+  badge.classList.add('bump');
+  setTimeout(() => badge.classList.remove('bump'), 300);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s + i.qty, 0);
+  const subtotal = cart.reduce((s,i) => s + i.qty * i.price, 0);
+
+  document.getElementById('cartCount').textContent = total;
+  document.getElementById('drawerCount').textContent = `${total} item${total !== 1 ? 's' : ''}`;
+  document.getElementById('subtotalVal').textContent = `₱${subtotal.toLocaleString()}`;
+
+  const note = document.getElementById('freeDelivNote');
+  if (subtotal >= 5000) note.textContent = '✓ You qualify for free delivery!';
+  else if (subtotal > 0) note.textContent = `Add ₱${(5000-subtotal).toLocaleString()} more for free delivery`;
+  else note.textContent = '';
+
+  const container = document.getElementById('drawerItems');
+  if (!cart.length) {
+    container.innerHTML = `
+      <div class="drawer-empty">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <p>Your cart is empty</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}" onerror="this.style.opacity='0.2'"></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₱${(item.price * item.qty).toLocaleString()}</div>
+        <div class="ci-qty">
+          <button class="ci-qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <div class="ci-qty-num">${item.qty}</div>
+          <button class="ci-qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="ci-remove" onclick="removeItem(${item.id})">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─── TOAST ─── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ─── INIT ─── */
+renderGrid();
+</script>
+</body>
+</html>
