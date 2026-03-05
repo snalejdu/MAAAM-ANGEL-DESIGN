@@ -1,0 +1,58 @@
+.hero-banner {
+      position: relative;
+      height: 520px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-banner-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.pexels.com/photos/6032657/pexels-photo-6032657.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
+    }
+    .hero-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.7) 100%);
+    }
+    .hero-banner-content {
+      position: relative; z-index: 2;
+      max-width: 700px; padding: 0 24px;
+    }
+    .hero-banner-eyebrow {
+      font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); margin-bottom: 16px; font-weight: 400;
+    }
+    .hero-banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300; color: #FFFFFF;
+      line-height: 1.1; margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+    .hero-banner-title em {
+      font-style: italic; color: #D4A017;
+    }
+    .hero-banner-desc {
+      font-size: 14px; line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      max-width: 500px; margin: 0 auto 32px;
+    }
+    .hero-banner-actions {
+      display: flex; gap: 14px; justify-content: center;
+    }
+    .hero-btn-primary {
+      background: #FFFFFF; color: var(--black);
+      border: none; padding: 14px 38px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; transition: all 0.3s;
+    }
+    .hero-btn-primary:hover { background: #F0F0F0; transform: translateY(-1px); }
+    .hero-btn-outline {
+      background: transparent; color: #FFFFFF;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 14px 38px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 400; cursor: pointer; transition: all 0.3s;
+    }
+    .hero-btn-outline:hover { border-color: #FFFFFF; }

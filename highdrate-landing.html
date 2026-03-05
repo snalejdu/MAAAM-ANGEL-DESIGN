@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIGHDRATE — Premium Spirits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F7F7F7;
+      --light-gray: #F0F0F0;
+      --border: #E0E0E0;
+      --mid-gray: #888888;
+      --dark-gray: #555555;
+      --black: #1A1A1A;
+      --text: #333333;
+      --price-color: #1A1A1A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--white);
+      border-bottom: 3px solid var(--black);
+    }
+
+    .nav-left {
+      display: flex; align-items: center; gap: 48px;
+    }
+
+    .nav-logo {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600; font-size: 18px;
+      letter-spacing: 0.3em; color: var(--black);
+      text-decoration: none; text-transform: uppercase;
+      border: 2px solid var(--black);
+      padding: 6px 16px;
+    }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dark-gray); text-decoration: none; transition: color 0.25s;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-icons {
+      display: flex; gap: 16px; align-items: center;
+    }
+    .nav-icons svg {
+      cursor: pointer; color: var(--black); transition: opacity 0.25s;
+    }
+    .nav-icons svg:hover { opacity: 0.6; }
+
+    /* ===================== HERO BANNER ===================== */
+    .hero-banner {
+      position: relative;
+      height: 520px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-banner-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.pexels.com/photos/6032657/pexels-photo-6032657.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
+    }
+    .hero-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.7) 100%);
+    }
+    .hero-banner-content {
+      position: relative; z-index: 2;
+      max-width: 700px; padding: 0 24px;
+    }
+    .hero-banner-eyebrow {
+      font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); margin-bottom: 16px; font-weight: 400;
+    }
+    .hero-banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300; color: #FFFFFF;
+      line-height: 1.1; margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+    .hero-banner-title em {
+      font-style: italic; color: #D4A017;
+    }
+    .hero-banner-desc {
+      font-size: 14px; line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      max-width: 500px; margin: 0 auto 32px;
+    }
+    .hero-banner-actions {
+      display: flex; gap: 14px; justify-content: center;
+    }
+    .hero-btn-primary {
+      background: #FFFFFF; color: var(--black);
+      border: none; padding: 14px 38px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; transition: all 0.3s;
+    }
+    .hero-btn-primary:hover { background: #F0F0F0; transform: translateY(-1px); }
+    .hero-btn-outline {
+      background: transparent; color: #FFFFFF;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 14px 38px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 400; cursor: pointer; transition: all 0.3s;
+    }
+    .hero-btn-outline:hover { border-color: #FFFFFF; }
+
+    /* ===================== PRODUCT DETAIL ===================== */
+    .product-detail {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+      background: var(--off-white);
+      border-bottom: 3px solid var(--black);
+    }
+
+    .product-detail-image {
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px 40px;
+      background: var(--off-white);
+    }
+    .product-detail-image img {
+      max-height: 420px; object-fit: contain;
+      filter: drop-shadow(0 8px 30px rgba(0,0,0,0.08));
+    }
+
+    .product-detail-info {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 60px 60px 60px 40px;
+      background: var(--white);
+    }
+
+    .product-detail-brand {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--mid-gray); margin-bottom: 8px; font-weight: 400;
+    }
+
+    .product-detail-name {
+      font-family: 'Barlow', sans-serif;
+      font-size: 22px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--black); margin-bottom: 10px; line-height: 1.4;
+    }
+
+    .product-detail-price {
+      font-size: 16px; font-weight: 400;
+      color: var(--black); margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .quantity-selector {
+      display: flex; align-items: center; margin-bottom: 18px;
+      gap: 0;
+    }
+    .qty-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--black); transition: background 0.2s;
+      font-weight: 300;
+    }
+    .qty-btn:hover { background: var(--light-gray); }
+    .qty-input {
+      width: 40px; height: 36px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-left: none; border-right: none;
+      text-align: center; font-size: 14px;
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: var(--black);
+    }
+    .qty-input:focus { outline: none; }
+
+    .add-to-cart-btn {
+      background: var(--black); color: var(--white);
+      border: none; padding: 14px 48px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; transition: all 0.25s;
+      margin-bottom: 24px; width: fit-content;
+      min-width: 280px; text-align: center;
+    }
+    .add-to-cart-btn:hover { background: #333; }
+
+    .product-detail-desc {
+      font-size: 12px; line-height: 1.8;
+      color: var(--dark-gray); max-width: 380px;
+      margin-bottom: 24px;
+    }
+
+    .share-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .share-label {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--black); font-weight: 500;
+    }
+    .share-icons {
+      display: flex; gap: 10px;
+    }
+    .share-icons a {
+      color: var(--dark-gray); font-size: 13px;
+      text-decoration: none; transition: color 0.25s;
+    }
+    .share-icons a:hover { color: var(--black); }
+
+    /* ===================== YOU MAY ALSO LIKE ===================== */
+    .also-like {
+      padding: 60px 48px 80px;
+      background: var(--white);
+    }
+
+    .also-like-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 18px; font-weight: 400;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      text-align: center; color: var(--black);
+      margin-bottom: 48px;
+    }
+
+    .also-like-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .rec-card {
+      border: 1px solid var(--border);
+      background: var(--white);
+      display: flex; flex-direction: column;
+      transition: box-shadow 0.3s;
+    }
+    .rec-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .rec-card-image {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: var(--white);
+    }
+    .rec-card-image img {
+      max-height: 150px; object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.06));
+    }
+
+    .rec-card-info {
+      padding: 14px 16px 18px;
+    }
+
+    .rec-card-name {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--black); margin-bottom: 10px;
+      line-height: 1.5; min-height: 34px;
+    }
+
+    .rec-card-price {
+      font-size: 14px; font-weight: 500;
+      color: var(--black); margin-bottom: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .rec-add-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--black);
+      padding: 8px 16px;
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.25s;
+      font-family: 'Barlow', sans-serif; font-weight: 500;
+    }
+    .rec-add-btn:hover {
+      background: var(--black); color: var(--white); border-color: var(--black);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--off-white);
+      padding: 48px 48px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-heading {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--black); font-weight: 600; margin-bottom: 16px;
+    }
+
+    .footer-social {
+      display: flex; gap: 12px;
+    }
+    .footer-social a {
+      color: var(--dark-gray); text-decoration: none;
+      font-size: 13px; transition: color 0.25s;
+    }
+    .footer-social a:hover { color: var(--black); }
+
+    .footer-links {
+      list-style: none; display: flex; flex-direction: column; gap: 8px;
+    }
+    .footer-links a {
+      font-size: 13px; color: var(--dark-gray); text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--black); }
+
+    .footer-subscribe p {
+      font-size: 13px; color: var(--dark-gray); line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .subscribe-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 10px 14px;
+      font-size: 12px; font-family: 'Barlow', sans-serif;
+      color: var(--black);
+      margin-bottom: 12px;
+      outline: none; transition: border-color 0.25s;
+    }
+    .subscribe-input::placeholder { color: #aaa; }
+    .subscribe-input:focus { border-color: var(--black); }
+
+    .subscribe-btn {
+      background: var(--light-gray); color: var(--black);
+      border: none; padding: 12px 36px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; transition: all 0.25s;
+    }
+    .subscribe-btn:hover { background: var(--black); color: var(--white); }
+
+    /* ===================== REVEAL ANIMATION ===================== */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .product-detail { grid-template-columns: 1fr; }
+      .product-detail-image { min-height: 300px; }
+      .also-like-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 18px; }
+      .nav-left { gap: 24px; }
+      .also-like { padding: 40px 20px 60px; }
+      .product-detail-info { padding: 40px 24px; }
+    }
+    @media (max-width: 600px) {
+      .also-like-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#" class="nav-logo">HIGHDRATE</a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#footer">Contacts</a></li>
+    </ul>
+  </div>
+  <div class="nav-icons">
+    <!-- Cart Icon -->
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <!-- Home / Store Icon -->
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <div class="hero-banner-bg"></div>
+  <div class="hero-banner-overlay"></div>
+  <div class="hero-banner-content">
+    <div class="hero-banner-eyebrow">Premium Spirits · Delivered Nationwide</div>
+    <h1 class="hero-banner-title">Elevate <em>Every</em><br>Occasion</h1>
+    <p class="hero-banner-desc">Curated selection of world-class whiskies, gins, rums, and more. Delivered to your door across the Philippines.</p>
+    <div class="hero-banner-actions">
+      <button class="hero-btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="hero-btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" style="padding: 60px 48px; background: var(--white); border-bottom: 1px solid var(--border);">
+  <h2 style="font-family: 'Barlow', sans-serif; font-size: 18px; letter-spacing: 0.28em; text-transform: uppercase; text-align: center; color: var(--black); margin-bottom: 20px;">About Me</h2>
+  <p style="max-width: 600px; margin: 0 auto; text-align: center; font-size: 14px; line-height: 1.8; color: var(--dark-gray);">
+    Welcome to HIGHDRATE — your go-to destination for premium spirits in the Philippines. We hand-pick every bottle, ensuring only the finest whiskies, rums, gins, and more make it to your glass. Whether you're celebrating a milestone or unwinding after a long day, we've got the perfect pour for you.
+  </p>
+</section>
+
+<!-- PRODUCT DETAIL -->
+<section class="product-detail reveal">
+  <div class="product-detail-image">
+    <img src="https://www.thewhiskyexchange.com/media/productimages/32/lrg_glf-15.jpg" onerror="this.style.opacity='0'" alt="Glenfiddich 15 Year Old Single Malt 700ML">
+  </div>
+  <div class="product-detail-info">
+    <div class="product-detail-brand">Glenfiddich</div>
+    <h1 class="product-detail-name">Glenfiddich 15 YO Single Malt 700ML</h1>
+    <div class="product-detail-price">₱4,300</div>
+
+    <div class="quantity-selector">
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <input class="qty-input" type="text" value="1" id="qtyInput" readonly>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+    </div>
+
+    <button class="add-to-cart-btn">Add to Cart</button>
+
+    <p class="product-detail-desc">
+      The Glenfiddich 15 Year Old Single Malt is one of the Glenfiddich Distillery's top 10 best selling single malts. It has a complex aroma of vanilla, dark fruits, and honey combined with flavours of sherry oak, marzipan, and ginger.
+    </p>
+
+    <div class="share-row">
+      <span class="share-label">Share</span>
+      <div class="share-icons">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" title="X / Twitter">𝕏</a>
+        <a href="#" title="Threads">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 2C6.71 2 3 6.024 3 11.328c0 4.476 2.748 8.268 7.08 9.276.39.072.534-.168.534-.378 0-.186-.006-.678-.012-1.332-2.886.624-3.498-1.392-3.498-1.392-.474-1.2-1.158-1.518-1.158-1.518-.948-.648.072-.636.072-.636 1.044.072 1.596 1.074 1.596 1.074.93 1.596 2.442 1.134 3.036.87.096-.678.366-1.134.666-1.398-2.304-.258-4.728-1.152-4.728-5.124 0-1.134.408-2.058 1.074-2.784-.108-.264-.468-1.32.102-2.748 0 0 .876-.282 2.868 1.062A9.978 9.978 0 0 1 12 6.846c.888.006 1.782.12 2.616.348 1.986-1.344 2.862-1.062 2.862-1.062.576 1.428.216 2.484.108 2.748.672.726 1.074 1.65 1.074 2.784 0 3.984-2.43 4.86-4.74 5.118.372.324.708.96.708 1.932 0 1.398-.012 2.52-.012 2.862 0 .21.144.456.54.378C18.258 19.59 21 15.798 21 11.328 21 6.024 17.286 2 12.186 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOU MAY ALSO LIKE -->
+<section class="also-like" id="products">
+  <h2 class="also-like-title reveal">You May Also Like</h2>
+
+  <div class="also-like-grid">
+    <!-- Row 1 -->
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/14/lrg_jac-jd-1l.jpg" onerror="this.style.display='none'" alt="Jack Daniels 1000 ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Jack Daniels 1000 ML</div>
+        <div class="rec-card-price">₱2,200</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/5/lrg_jac-gjck.jpg" onerror="this.style.display='none'" alt="Jack Daniel Gentleman Jack 700 ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Jack Daniel Gentleman Jack 700 ML</div>
+        <div class="rec-card-price">₱2,300</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/14/lrg_jac-jd.jpg" onerror="this.style.display='none'" alt="Jack Daniels 700 ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Jack Daniels 700 ML</div>
+        <div class="rec-card-price">₱1,500</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/3/lrg_dpap-7.jpg" onerror="this.style.display='none'" alt="Don Papa Rhum 700ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Don Papa Rhum 700ML</div>
+        <div class="rec-card-price">₱2,300</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/4/lrg_dal-12.jpg" onerror="this.style.display='none'" alt="The Dalmore 12 Year Old 700ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">The Dalmore 12 Year Old 700ML</div>
+        <div class="rec-card-price">₱5,850</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/3/lrg_glm-cls.jpg" onerror="this.style.display='none'" alt="Glen Moray Classic Sherry Finish Single Malt 700ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Glen Moray Classic Sherry Finish Single Malt 700ML</div>
+        <div class="rec-card-price">₱2,250</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/33/lrg_joh-blbl.jpg" onerror="this.style.display='none'" alt="Johnnie Walker Blue Label 750ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Johnnie Walker Blue Label 750ML</div>
+        <div class="rec-card-price">₱2,250</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="rec-card reveal">
+      <div class="rec-card-image">
+        <img src="https://www.thewhiskyexchange.com/media/productimages/11/lrg_mar-iw.jpg" onerror="this.style.display='none'" alt="Mars Iwai Whiskey 750ML">
+      </div>
+      <div class="rec-card-info">
+        <div class="rec-card-name">Mars Iwai Whiskey 750ML</div>
+        <div class="rec-card-price">₱1,950</div>
+        <button class="rec-add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <!-- Column 1: Social -->
+    <div>
+      <div class="footer-heading">Connect With Us</div>
+      <div class="footer-social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" title="X / Twitter">𝕏</a>
+        <a href="#" title="Threads">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 2C6.71 2 3 6.024 3 11.328c0 4.476 2.748 8.268 7.08 9.276.39.072.534-.168.534-.378 0-.186-.006-.678-.012-1.332-2.886.624-3.498-1.392-3.498-1.392-.474-1.2-1.158-1.518-1.158-1.518-.948-.648.072-.636.072-.636 1.044.072 1.596 1.074 1.596 1.074.93 1.596 2.442 1.134 3.036.87.096-.678.366-1.134.666-1.398-2.304-.258-4.728-1.152-4.728-5.124 0-1.134.408-2.058 1.074-2.784-.108-.264-.468-1.32.102-2.748 0 0 .876-.282 2.868 1.062A9.978 9.978 0 0 1 12 6.846c.888.006 1.782.12 2.616.348 1.986-1.344 2.862-1.062 2.862-1.062.576 1.428.216 2.484.108 2.748.672.726 1.074 1.65 1.074 2.784 0 3.984-2.43 4.86-4.74 5.118.372.324.708.96.708 1.932 0 1.398-.012 2.52-.012 2.862 0 .21.144.456.54.378C18.258 19.59 21 15.798 21 11.328 21 6.024 17.286 2 12.186 2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Links -->
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">Delivery Policy</a></li>
+        <li><a href="#">Returns/Exchange Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Subscribe -->
+    <div class="footer-subscribe">
+      <p>Subscribe to receive updates, access to exclusive deals, events, and more.</p>
+      <input class="subscribe-input" type="email" placeholder="Enter your email address">
+      <button class="subscribe-btn">Subscribe</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Quantity selector
+  function changeQty(delta) {
+    const input = document.getElementById('qtyInput');
+    let val = parseInt(input.value) || 1;
+    val = Math.max(1, val + delta);
+    input.value = val;
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
